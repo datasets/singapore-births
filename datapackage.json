@@ -1,7 +1,7 @@
 {
   "name": "singapore-births",
   "title": "Singapore Births and Fertility Rate",
-  "description": "Births in Singapore every year and month since 1960, with the fertility rate by age and ethnic group. The rate fell from 5.8 children per woman in 1960 (everyone) to a record low of 0.87 in 2025 (residents).",
+  "description": "Singapore's fertility rate fell from 5.8 children per woman in 1960 to a record low of 0.87 in 2025. The first figure covers everyone; from 1980 it is citizens and permanent residents only. Births by year and month since 1960, with fertility by age and ethnic group.",
   "keywords": [
     "singapore birth rate",
     "singapore fertility rate",
