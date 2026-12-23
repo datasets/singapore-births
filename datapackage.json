@@ -1,0 +1,753 @@
+{
+  "name": "singapore-births",
+  "title": "Singapore Births and Fertility Rate",
+  "description": "Births in Singapore every year and month since 1960, with the fertility rate by age and ethnic group. The rate fell from 5.8 children per woman in 1960 to a record low of 0.87 in 2025.",
+  "keywords": [
+    "singapore birth rate",
+    "singapore fertility rate",
+    "total fertility rate",
+    "singapore births by year",
+    "singapore births by month",
+    "stop at two",
+    "dragon year births",
+    "replacement level fertility",
+    "low fertility",
+    "singstat"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "DataHub's compilation and documentation only; the underlying SingStat data remains under the Singapore Open Data Licence",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sourceLicenses": [
+    {
+      "name": "Singapore Open Data Licence 1.0",
+      "title": "Singapore Open Data Licence version 1.0",
+      "path": "https://data.gov.sg/open-data-licence",
+      "evidence": "SingStat Terms of Use, clause 11: https://www.singstat.gov.sg/terms-of-use"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Singapore Department of Statistics, Births And Fertility Rates, Annual (table M810091)",
+      "path": "https://tablebuilder.singstat.gov.sg/table/TS/M810091"
+    },
+    {
+      "title": "Singapore Department of Statistics, Live-Births By Sex And Ethnic Group, Monthly (table M810051)",
+      "path": "https://tablebuilder.singstat.gov.sg/table/TS/M810051"
+    },
+    {
+      "title": "Singapore Department of Statistics, Median Age Of Mothers At First Birth, Annual (table M810741)",
+      "path": "https://tablebuilder.singstat.gov.sg/table/TS/M810741"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-23"
+  },
+  "status": "structured",
+  "resources": [
+    {
+      "path": "data/births-and-fertility.csv",
+      "name": "births-and-fertility",
+      "title": "Births and fertility rates by year since 1960",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "total_fertility_rate",
+            "type": "number",
+            "description": "Children a woman would have over her life at that year's birth rates. See rates_cover for whom it covers."
+          },
+          {
+            "name": "births",
+            "type": "integer",
+            "description": "All live births in Singapore that year, by date of birth, whatever the parents' status."
+          },
+          {
+            "name": "resident_births",
+            "type": "integer",
+            "description": "Births with at least one parent who is a Singapore citizen or permanent resident. From 1980; SingStat estimated 1980 to 1985."
+          },
+          {
+            "name": "citizen_births",
+            "type": "integer",
+            "description": "Births with at least one parent who is a Singapore citizen. From 1980."
+          },
+          {
+            "name": "crude_birth_rate",
+            "type": "number",
+            "description": "Births per 1,000 people."
+          },
+          {
+            "name": "gross_reproduction_rate",
+            "type": "number",
+            "description": "Daughters a woman would have over her life at that year's birth rates."
+          },
+          {
+            "name": "net_reproduction_rate",
+            "type": "number",
+            "description": "The same, allowing for women who die before the end of their childbearing years."
+          },
+          {
+            "name": "median_age_first_birth",
+            "type": "number",
+            "description": "Median age in years at which mothers who are citizens or permanent residents had their first child. From 1990."
+          },
+          {
+            "name": "rates_cover",
+            "type": "string",
+            "description": "Who the rates cover: everyone (to 1979) or residents (from 1980: Singapore citizens and permanent residents).",
+            "constraints": {
+              "enum": [
+                "everyone",
+                "residents"
+              ]
+            }
+          }
+        ],
+        "primaryKey": "year"
+      }
+    },
+    {
+      "path": "data/fertility-by-age.csv",
+      "name": "fertility-by-age",
+      "title": "Birth rates by mother's age since 1960",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "age_group",
+            "type": "string",
+            "description": "Mother's age in years. 45-49 starts in 1980.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "births_per_1000_women",
+            "type": "number",
+            "description": "Births in the year per 1,000 women of that age."
+          },
+          {
+            "name": "rates_cover",
+            "type": "string",
+            "description": "Who the rates cover: everyone (to 1979) or residents (from 1980: Singapore citizens and permanent residents).",
+            "constraints": {
+              "enum": [
+                "everyone",
+                "residents"
+              ]
+            }
+          }
+        ],
+        "primaryKey": [
+          "year",
+          "age_group"
+        ]
+      }
+    },
+    {
+      "path": "data/fertility-by-ethnic-group.csv",
+      "name": "fertility-by-ethnic-group",
+      "title": "Fertility rate by ethnic group since 1960",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "ethnic_group",
+            "type": "string",
+            "description": "Ethnic group, with SingStat's own names. SingStat gives no rate for other groups; they are included in the national rate.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "total_fertility_rate",
+            "type": "number",
+            "description": "Children a woman would have over her life at that year's birth rates, for women of that group."
+          },
+          {
+            "name": "rates_cover",
+            "type": "string",
+            "description": "Who the rates cover: everyone (to 1979) or residents (from 1980: Singapore citizens and permanent residents).",
+            "constraints": {
+              "enum": [
+                "everyone",
+                "residents"
+              ]
+            }
+          }
+        ],
+        "primaryKey": [
+          "year",
+          "ethnic_group"
+        ]
+      }
+    },
+    {
+      "path": "data/monthly-births.csv",
+      "name": "monthly-births",
+      "title": "Births by month since January 1960",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month, as YYYY-MM.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "births",
+            "type": "integer",
+            "description": "All live births in Singapore that month."
+          },
+          {
+            "name": "counted_by",
+            "type": "string",
+            "description": "occurrence (month the baby was born) or registration (month the birth was registered: 2026 only).",
+            "constraints": {
+              "enum": [
+                "occurrence",
+                "registration"
+              ]
+            }
+          }
+        ],
+        "primaryKey": "month"
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "fertility-rate",
+      "title": "Singapore's fertility rate fell from 5.8 children per woman in 1960 to a record low of 0.87 in 2025",
+      "description": "Children a woman would have over her life at each year's birth rates. The rate has been below 2.1, roughly what keeps a population steady without migration, every year since 1977. The grey line covers everyone; the black line, from 1980, only citizens and permanent residents. The slogans mark policy changes, not the cause of a rise or fall.",
+      "resources": [
+        "births-and-fertility"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 400,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.total_fertility_rate)",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.yr < 1980 ? 'Everyone' : 'Citizens and permanent residents'",
+            "as": "who"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "format": "d",
+              "values": [
+                1960,
+                1970,
+                1980,
+                1990,
+                2000,
+                2010,
+                2020
+              ],
+              "grid": false
+            },
+            "scale": {
+              "domain": [
+                1959,
+                2027
+              ],
+              "nice": false,
+              "zero": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1972"
+              }
+            ],
+            "mark": {
+              "type": "rule",
+              "color": "#b6bcc6",
+              "strokeWidth": 1
+            },
+            "encoding": {
+              "y": {
+                "datum": 0
+              },
+              "y2": {
+                "datum": 6.4
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1972"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "baseline": "top",
+              "dx": 6,
+              "fontSize": 12,
+              "color": "#4b5563",
+              "text": [
+                "1972:",
+                "“Stop at Two”"
+              ],
+              "dy": 6
+            },
+            "encoding": {
+              "y": {
+                "datum": 6.4
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1987"
+              }
+            ],
+            "mark": {
+              "type": "rule",
+              "color": "#b6bcc6",
+              "strokeWidth": 1
+            },
+            "encoding": {
+              "y": {
+                "datum": 0
+              },
+              "y2": {
+                "datum": 6.4
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1987"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "baseline": "top",
+              "dx": 6,
+              "fontSize": 12,
+              "color": "#4b5563",
+              "text": [
+                "1987: “Have three or more,",
+                "if you can afford it”"
+              ],
+              "dy": 6
+            },
+            "encoding": {
+              "y": {
+                "datum": 6.4
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1960 || datum.yr === 2025"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "color": "#8b929d",
+              "strokeDash": [
+                4,
+                4
+              ],
+              "strokeWidth": 1
+            },
+            "encoding": {
+              "y": {
+                "datum": 2.1
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 2025"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dy": -8,
+              "fontSize": 12,
+              "color": "#4b5563",
+              "text": "2.1: replacement level"
+            },
+            "encoding": {
+              "y": {
+                "datum": 2.1
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 3
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Children per woman (total fertility rate)",
+                "scale": {
+                  "domain": [
+                    0,
+                    6.4
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "values": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "tickSize": 0,
+                  "domain": false,
+                  "format": "d"
+                }
+              },
+              "color": {
+                "field": "who",
+                "type": "nominal",
+                "title": null,
+                "legend": {
+                  "orient": "top",
+                  "labelFontSize": 12,
+                  "symbolType": "stroke",
+                  "labelLimit": 300
+                },
+                "scale": {
+                  "domain": [
+                    "Everyone",
+                    "Citizens and permanent residents"
+                  ],
+                  "range": [
+                    "#8b929d",
+                    "#111827"
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Children per woman",
+                  "format": ".2f"
+                },
+                {
+                  "field": "who",
+                  "title": "Covers"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 60,
+              "opacity": 0
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Children per woman",
+                  "format": ".2f"
+                },
+                {
+                  "field": "who",
+                  "title": "Covers"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1960"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 12,
+              "color": "#111827",
+              "text": "5.76",
+              "align": "left",
+              "dx": 8,
+              "dy": -4
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 2025"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 12,
+              "color": "#111827",
+              "text": "0.87",
+              "align": "right",
+              "dx": 4,
+              "dy": 16,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "births-and-dragon-years",
+      "title": "Births in Singapore have more than halved since 1960, but rose in each of the last five Dragon years",
+      "description": "All live births each year, with the zodiac's Dragon years in blue. Births fell from about 62,000 in 1960 to just under 30,000 in 2025. The biggest Dragon-year rise was in 1988, up 21% on the year before; the smallest was in 2024, up 0.5%. The 1964 Dragon year brought no rise. Includes babies whose parents are not residents.",
+      "resources": [
+        "births-and-fertility"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 380,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.births)",
+            "as": "n"
+          },
+          {
+            "calculate": "datum.yr % 12 === 8 ? 'Dragon year' : 'Other year'",
+            "as": "kind"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "ordinal",
+            "title": null,
+            "axis": {
+              "values": [
+                1960,
+                1970,
+                1980,
+                1990,
+                2000,
+                2010,
+                2020
+              ],
+              "labelAngle": 0,
+              "ticks": false,
+              "labelPadding": 8
+            }
+          },
+          "y": {
+            "field": "n",
+            "type": "quantitative",
+            "title": "Babies born",
+            "scale": {
+              "domain": [
+                0,
+                67000
+              ],
+              "nice": false
+            },
+            "axis": {
+              "values": [
+                0,
+                20000,
+                40000,
+                60000
+              ],
+              "format": ",d",
+              "tickSize": 0,
+              "domain": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "field": "kind",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "Dragon year",
+                    "Other year"
+                  ],
+                  "range": [
+                    "#2563eb",
+                    "#b6bcc6"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "labelFontSize": 12,
+                  "symbolType": "square"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "ordinal",
+                  "title": "Year"
+                },
+                {
+                  "field": "n",
+                  "type": "quantitative",
+                  "title": "Babies born",
+                  "format": ","
+                },
+                {
+                  "field": "kind",
+                  "title": "Zodiac"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.kind === 'Dragon year' && datum.yr !== 1964"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -8,
+              "fontSize": 12,
+              "color": "#2563eb"
+            },
+            "encoding": {
+              "text": {
+                "field": "yr",
+                "type": "ordinal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1964"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -26,
+              "fontSize": 12,
+              "color": "#2563eb"
+            },
+            "encoding": {
+              "text": {
+                "field": "yr",
+                "type": "ordinal"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

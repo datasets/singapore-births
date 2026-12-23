@@ -1,0 +1,30 @@
+{
+  "retrieved": "2026-12-23",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets)",
+  "files": [
+    {
+      "name": "M810091.json",
+      "title": "Births And Fertility Rates, Annual",
+      "url": "https://tablebuilder.singstat.gov.sg/api/table/tabledata/M810091",
+      "updatedBySource": "03/06/2026",
+      "bytes": 36848,
+      "sha256": "e93d73fb2a98a6a3dcf7b3c9fb37c105bd16e6ede91ea1736e8cc519cf4e3481"
+    },
+    {
+      "name": "M810051.json",
+      "title": "Live-Births By Sex And Ethnic Group, Monthly",
+      "url": "https://tablebuilder.singstat.gov.sg/api/table/tabledata/M810051?limit=5000",
+      "updatedBySource": "30/10/2026",
+      "bytes": 168909,
+      "sha256": "b1a814587c5cfbce73a2f11ee7b861d14e6b134f92327b26a54833f0a1a43469"
+    },
+    {
+      "name": "M810741.json",
+      "title": "Median Age Of Mothers At First Birth, Annual",
+      "url": "https://tablebuilder.singstat.gov.sg/api/table/tabledata/M810741?limit=5000",
+      "updatedBySource": "06/05/2026",
+      "bytes": 5827,
+      "sha256": "92200d43be49fe814e532b645ca2fb81dfdc05f5d55de3ff1ad4388a30dd3e8a"
+    }
+  ]
+}
