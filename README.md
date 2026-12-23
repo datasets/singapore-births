@@ -1,13 +1,13 @@
-At 2025's birth rates, a woman in Singapore would have 0.87 children on average. In 1960 it was 5.8. Just under 30,000 babies were born in 2025, fewer than in any other year since 1960. This dataset has births for every year and month since 1960, with fertility rates by age and ethnic group.
+At 2025's birth rates, a woman in Singapore would have 0.87 children on average. In 1960 it was 5.8, counting everyone in the country and not only citizens and permanent residents. Just under 30,000 babies were born in 2025, fewer than in any other year since 1960. This dataset has births for every year and month since 1960, with fertility rates by age and ethnic group.
 
 Updated monthly, when new figures are out (see Upkeep).
 
 ## What stands out
 
 - **The rate has been below replacement level since 1977.** That is about 2.1 children per woman, enough to keep a population steady without migration.
-- **Most of the fall came early.** The rate dropped from 5.8 to 1.8 between 1960 and 1977. The government's "Stop at Two" campaign [began in 1972](https://biblioasia.nlb.gov.sg/vol-18/issue-3/oct-dec-2022/family-planning-singapore/), when the rate was already down to 3.0. In 1987 the slogan became "Have three or more, if you can afford it". The rate that year was 1.6.
-- **Dragon years bring more babies, though barely in 2024.** Many Chinese parents [prefer to have a child in the zodiac's Dragon year](https://www.aeaweb.org/conference/2018/preliminary/paper/RG5a4EbD). Births rose in each of the last five: by 21% in 1988, about 8% in 2000 and in 2012, and only 0.5% in 2024.
-- **Mothers are older.** The median age at first birth was 32 in 2025, against 27.5 in 1990. Until 2001 birth rates were highest among women aged 25 to 29. Since 2002 it has been those aged 30 to 34. In 2024, for the first time in these figures, women in their early 40s had a higher birth rate than women in their early 20s.
+- **Most of the fall came early.** The rate dropped from 5.8 to 1.8 between 1960 and 1977. The government [set up a family planning board](https://biblioasia.nlb.gov.sg/vol-18/issue-3/oct-dec-2022/family-planning-singapore/) in 1966, when the rate was 4.5. Its "Stop at Two" campaign began in 1972, when the rate was 3.0. In 1987 the slogan became "Have three or more, if you can afford it". The rate that year was 1.6.
+- **Births rose in each of the last five Dragon years, though barely in 2024.** Many Chinese parents [prefer to have a child in the zodiac's Dragon year](https://www.aeaweb.org/conference/2018/preliminary/paper/RG5a4EbD). The rise was 21% in 1988, about 8% in 2000 and in 2012, and only 0.5% in 2024. Births had already gone up 14% in 1987, and in the Dragon year of 1964 they fell.
+- **Mothers are older.** The median age at first birth, for citizens and permanent residents, was 32 in 2025, against 27.5 in 1990. Until 2001 birth rates were highest among women aged 25 to 29. Since 2002 it has been those aged 30 to 34. In 2024, for the first time in these figures, women in their early 40s had a higher birth rate than women in their early 20s.
 - **Lower than England and Wales, a little higher than South Korea.** The 2025 rate was [1.39 in England and Wales](https://datahub.io/core/england-wales-births) and [0.80 in South Korea](https://datahub.io/core/korea-monthly-births).
 
 ## Data
