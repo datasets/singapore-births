@@ -1,6 +1,6 @@
 # Fact sheet (excluded from DataHub sync)
 
-Run `python3 scripts/facts.py` to print these again. Tables retrieved 23 December 2026.
+Run `python3 scripts/facts.py` to print these again. Tables downloaded from data.gov.sg on 23 December 2026.
 
 ```
 Fertility rate: {1960: 5.76, 1972: 3.04, 1975: 2.07, 1976: 2.11, 1977: 1.82, 1986: 1.43, 1987: 1.62, 1988: 1.96, 2002: 1.37, 2003: 1.27, 2010: 1.15, 2015: 1.24, 2024: 0.97, 2025: 0.87} | lowest three [(0.87, 2025), (0.97, 2023), (0.97, 2024)]
@@ -28,7 +28,7 @@ Jan-Sep 2025: 22412 {'occurrence'}
 Jan-Sep 2026: 21044 {'registration'}
 ```
 
-Who is covered: SingStat's footnote to the rates in M810091 reads "Data prior to 1980 pertain to total population. Data from 1980 onwards pertain to resident population (i.e. Singapore citizens and permanent residents)." Resident births: "births with at least one parent who is a Singapore citizen or permanent resident. Data for 1980-1985 are estimated." Annual counts: "based on date of occurrence". Monthly table M810051: "Data for 2026 are based on date of registration, while data for years prior to 2026 are based on date of occurrence." Months add up to the yearly figure in all 66 years.
+Who is covered: SingStat's footnote to the rates in table M810091 (https://tablebuilder.singstat.gov.sg/table/TS/M810091) reads "Data prior to 1980 pertain to total population. Data from 1980 onwards pertain to resident population (i.e. Singapore citizens and permanent residents)." Resident births: "births with at least one parent who is a Singapore citizen or permanent resident. Data for 1980-1985 are estimated." Annual counts: "based on date of occurrence". Monthly table M810051: "Data for 2026 are based on date of registration, while data for years prior to 2026 are based on date of occurrence." Months add up to the yearly figure in all 66 years.
 
 Provisional or not: the minister's speech of 26 February 2026 called 0.87 preliminary. M810091 was updated on 3 June 2026 and none of its notes mention preliminary figures. Population Trends 2026 (https://www.singstat.gov.sg/publication-resources/population-trends-2026) gives the same 0.87, 29,864 and 27,393; its one "preliminary" note is on life expectancy.
 
@@ -36,8 +36,8 @@ Policy dates: National Library Board, BiblioAsia, October-December 2022: "stop a
 
 Dragon years: Agarwal, Qian, Sing and Tan (working paper, 2018 AEA meeting) find Chinese births up 9.3% on average in Dragon years, 1960-2007. SingStat marks the Dragon years in its own chart in Population Trends 2026. A Dragon year starts in late January or February, so it doesn't match the calendar year exactly. 1964 was a Dragon year with no rise.
 
-Terms: SingStat Terms of Use, clause 11 (https://www.singstat.gov.sg/terms-of-use): "Use of Datasets made available through the Services is subject to the terms of the Singapore Open Data Licence as amended from time to time". The annex lists SingStat Table Builder among the Services. Clause 10 asks users to credit the source and not to suggest that the Government endorses their analysis.
+Terms: Singapore Open Data Licence 1.0 (https://data.gov.sg/open-data-licence), the licence of data.gov.sg. SingStat's own terms, clause 11 (https://www.singstat.gov.sg/terms-of-use), point to the same licence: "Use of Datasets made available through the Services is subject to the terms of the Singapore Open Data Licence as amended from time to time".
 
 Comparison rates for 2025: England and Wales 1.39 (datasets/england-wales-births), South Korea 0.80 (datasets/korea-monthly-births). "One of the lowest in the world" is not used: no official source found.
 
-Download: three requests with curl worked. A later scripted request to the same service got HTTP 403, so there is no fetch script and the dataset is frozen.
+Source files: the three data.gov.sg tables are SingStat's M810091, M810051 and M810741. On 23 December 2026 the CSVs built from them were byte for byte the same as those built from SingStat Table Builder's own files. data.gov.sg leaves out SingStat's row footnotes, so the build can't check the 1980 change of coverage; it is fixed in scripts/build.py. SingStat's site refused a scripted download (HTTP 403), so no script reads it.

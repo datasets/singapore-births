@@ -1,0 +1,8 @@
+{
+  "datasetId": "d_74bb972253e5501fbf87450ffdb1c7f6",
+  "name": "Live-Births By Sex And Ethnic Group, Monthly",
+  "description": "Source: REGISTRY OF BIRTHS AND DEATHS\r\n\r\nFootnotes: Figures may not add up to the total due to sex not reported.  Data for 2026 are based on date of registration, while data for years prior to 2026 are based on date of occurrence.\r\n\r\nAdapted from: https://tablebuilder.singstat.gov.sg/table/TS/M810051",
+  "lastUpdatedAt": "2026-11-19T17:42:27+08:00",
+  "coverageStart": "1960-01-01T08:00:00+08:00",
+  "coverageEnd": "2026-09-01T08:00:00+08:00"
+}

@@ -1,0 +1,8 @@
+{
+  "datasetId": "d_d032130d8b6425287566bd439f13d21c",
+  "name": "Median Age Of Mothers At First Birth, Annual",
+  "description": "Source: IMMIGRATION AND CHECKPOINTS AUTHORITY\r\n\r\nFootnotes: Data are based on date of occurrence. For births registered from 29 May 2022 onwards, birth order statistics are based solely on declared information.\r\n\r\nAdapted from: https://tablebuilder.singstat.gov.sg/table/TS/M810741",
+  "lastUpdatedAt": "2026-11-19T17:44:41+08:00",
+  "coverageStart": "1990-01-01T08:00:00+08:00",
+  "coverageEnd": "2025-12-31T08:00:00+08:00"
+}

@@ -1,0 +1,8 @@
+{
+  "datasetId": "d_e39eeaeadb571c0d0725ef1eec48d166",
+  "name": "Births And Fertility Rates, Annual",
+  "description": "Source: SINGAPORE DEPARTMENT OF STATISTICS, IMMIGRATION AND CHECKPOINTS AUTHORITY\r\n\r\nFootnotes: Please refer to the Sustainable Development Goals (SDG) Global Metadata (https://unstats.un.org/sdgs/metadata) for more information on SDG 3.7.2.\r\n\r\nAdapted from: https://tablebuilder.singstat.gov.sg/table/TS/M810091",
+  "lastUpdatedAt": "2026-11-19T17:42:42+08:00",
+  "coverageStart": "1960-01-01T08:00:00+08:00",
+  "coverageEnd": "2025-12-31T08:00:00+08:00"
+}

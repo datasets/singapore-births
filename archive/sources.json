@@ -3,28 +3,34 @@
   "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets)",
   "files": [
     {
-      "name": "M810091.json",
+      "name": "births-and-fertility-rates.csv",
       "title": "Births And Fertility Rates, Annual",
-      "url": "https://tablebuilder.singstat.gov.sg/api/table/tabledata/M810091",
-      "updatedBySource": "03/06/2026",
-      "bytes": 36848,
-      "sha256": "e93d73fb2a98a6a3dcf7b3c9fb37c105bd16e6ede91ea1736e8cc519cf4e3481"
+      "page": "https://data.gov.sg/datasets/d_e39eeaeadb571c0d0725ef1eec48d166/view",
+      "url": "https://api-open.data.gov.sg/v1/public/api/datasets/d_e39eeaeadb571c0d0725ef1eec48d166/initiate-download",
+      "singstatTable": "M810091",
+      "updatedBySource": "2026-11-19T17:42:42+08:00",
+      "bytes": 6122,
+      "sha256": "36c65e3074dd638de360ce033e6d4a69a5685dc32ff7932578a8ae43d0f2a730"
     },
     {
-      "name": "M810051.json",
+      "name": "live-births-monthly.csv",
       "title": "Live-Births By Sex And Ethnic Group, Monthly",
-      "url": "https://tablebuilder.singstat.gov.sg/api/table/tabledata/M810051?limit=5000",
-      "updatedBySource": "30/10/2026",
-      "bytes": 168909,
-      "sha256": "b1a814587c5cfbce73a2f11ee7b861d14e6b134f92327b26a54833f0a1a43469"
+      "page": "https://data.gov.sg/datasets/d_74bb972253e5501fbf87450ffdb1c7f6/view",
+      "url": "https://api-open.data.gov.sg/v1/public/api/datasets/d_74bb972253e5501fbf87450ffdb1c7f6/initiate-download",
+      "singstatTable": "M810051",
+      "updatedBySource": "2026-11-19T17:42:27+08:00",
+      "bytes": 58191,
+      "sha256": "d058fd2ebb5d1398b0f5a23aba8c3223e0bb726fb7d90bf9a093482f1a8278bf"
     },
     {
-      "name": "M810741.json",
+      "name": "median-age-first-birth.csv",
       "title": "Median Age Of Mothers At First Birth, Annual",
-      "url": "https://tablebuilder.singstat.gov.sg/api/table/tabledata/M810741?limit=5000",
-      "updatedBySource": "06/05/2026",
-      "bytes": 5827,
-      "sha256": "92200d43be49fe814e532b645ca2fb81dfdc05f5d55de3ff1ad4388a30dd3e8a"
+      "page": "https://data.gov.sg/datasets/d_d032130d8b6425287566bd439f13d21c/view",
+      "url": "https://api-open.data.gov.sg/v1/public/api/datasets/d_d032130d8b6425287566bd439f13d21c/initiate-download",
+      "singstatTable": "M810741",
+      "updatedBySource": "2026-11-19T17:44:41+08:00",
+      "bytes": 1093,
+      "sha256": "613c51a2894794e366f9112a1602d0e4a6ec0cc18de17eb19ec4a25f2f37f11a"
     }
   ]
 }

@@ -17,7 +17,7 @@
   "licenses": [
     {
       "name": "CC-BY-4.0",
-      "title": "DataHub's compilation and documentation only; the underlying SingStat data remains under the Singapore Open Data Licence",
+      "title": "DataHub's compilation and documentation only; the underlying data remains under the Singapore Open Data Licence",
       "path": "https://creativecommons.org/licenses/by/4.0/"
     }
   ],
@@ -26,28 +26,68 @@
       "name": "Singapore Open Data Licence 1.0",
       "title": "Singapore Open Data Licence version 1.0",
       "path": "https://data.gov.sg/open-data-licence",
-      "evidence": "SingStat Terms of Use, clause 11: https://www.singstat.gov.sg/terms-of-use"
+      "evidence": "Licence of data.gov.sg, where the files are downloaded"
     }
   ],
   "sources": [
     {
-      "title": "Singapore Department of Statistics, Births And Fertility Rates, Annual (table M810091)",
-      "path": "https://tablebuilder.singstat.gov.sg/table/TS/M810091"
+      "title": "Singapore Department of Statistics, Births And Fertility Rates, Annual (data.gov.sg)",
+      "path": "https://data.gov.sg/datasets/d_e39eeaeadb571c0d0725ef1eec48d166/view"
     },
     {
-      "title": "Singapore Department of Statistics, Live-Births By Sex And Ethnic Group, Monthly (table M810051)",
-      "path": "https://tablebuilder.singstat.gov.sg/table/TS/M810051"
+      "title": "Singapore Department of Statistics, Live-Births By Sex And Ethnic Group, Monthly (data.gov.sg)",
+      "path": "https://data.gov.sg/datasets/d_74bb972253e5501fbf87450ffdb1c7f6/view"
     },
     {
-      "title": "Singapore Department of Statistics, Median Age Of Mothers At First Birth, Annual (table M810741)",
-      "path": "https://tablebuilder.singstat.gov.sg/table/TS/M810741"
+      "title": "Singapore Department of Statistics, Median Age Of Mothers At First Birth, Annual (data.gov.sg)",
+      "path": "https://data.gov.sg/datasets/d_d032130d8b6425287566bd439f13d21c/view"
     }
   ],
   "upkeep": {
-    "mode": "frozen",
-    "snapshot": "2026-12-23"
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 200,
+    "gate": {
+      "minRows": 66,
+      "key": "year",
+      "maxKeyLoss": 0,
+      "dateField": "year",
+      "resources": {
+        "data/births-and-fertility.csv": {
+          "minRows": 66,
+          "key": "year",
+          "maxKeyLoss": 0,
+          "dateField": "year"
+        },
+        "data/fertility-by-age.csv": {
+          "minRows": 442,
+          "key": [
+            "year",
+            "age_group"
+          ],
+          "maxKeyLoss": 0,
+          "dateField": "year"
+        },
+        "data/fertility-by-ethnic-group.csv": {
+          "minRows": 198,
+          "key": [
+            "year",
+            "ethnic_group"
+          ],
+          "maxKeyLoss": 0,
+          "dateField": "year"
+        },
+        "data/monthly-births.csv": {
+          "minRows": 801,
+          "key": "month",
+          "maxKeyLoss": 0,
+          "dateField": "month"
+        }
+      }
+    }
   },
-  "status": "structured",
+  "status": "monitored",
   "resources": [
     {
       "path": "data/births-and-fertility.csv",
@@ -242,7 +282,7 @@
           {
             "name": "counted_by",
             "type": "string",
-            "description": "occurrence (month the baby was born) or registration (month the birth was registered: 2026 only).",
+            "description": "occurrence (month the baby was born) or registration (month the birth was registered, used for the current year).",
             "constraints": {
               "enum": [
                 "occurrence",

@@ -1,6 +1,6 @@
 At 2025's birth rates, a woman in Singapore would have 0.87 children on average. In 1960 it was 5.8. Just under 30,000 babies were born in 2025, fewer than in any other year since 1960. This dataset has births for every year and month since 1960, with fertility rates by age and ethnic group.
 
-This is a frozen snapshot taken on 23 December 2026 (see Upkeep).
+Updated monthly, when new figures are out (see Upkeep).
 
 ## What stands out
 
@@ -22,15 +22,15 @@ This is a frozen snapshot taken on 23 December 2026 (see Upkeep).
 - **The rates change who they cover in 1980.** Up to 1979 they cover everyone in Singapore; from 1980 only citizens and permanent residents. Small changes between 1979 and 1980 may come from the switch.
 - **Three counts of births.** The headline count is every baby born in Singapore. About 92% of those in 2025 had at least one parent who was a citizen or permanent resident, and 87% at least one citizen. SingStat estimated the resident count for 1980 to 1985.
 - **Months in 2026 are counted differently.** They go by when a birth was registered. Earlier months and all the yearly figures go by when the baby was born, so don't compare 2026 closely with 2025.
-- **2025 is no longer marked as preliminary.** It [was in February 2026](https://www.population.gov.sg/speech-by-minister-indranee-rajah-on-population-at-the-committee-of-supply-debate-2026/), but SingStat's updated table doesn't call any year preliminary.
+- **2025 is no longer marked as preliminary.** It [was in February 2026](https://www.population.gov.sg/speech-by-minister-indranee-rajah-on-population-at-the-committee-of-supply-debate-2026/), but SingStat has updated the table since, and its notes don't call any year preliminary.
 - **The fertility rate is not a count of real families.** It adds up one year's birth rates at every age.
 
 ## Source and licence
 
-Source: Singapore Department of Statistics (SingStat), Table Builder: [Births And Fertility Rates](https://tablebuilder.singstat.gov.sg/table/TS/M810091), [Live-Births By Sex And Ethnic Group](https://tablebuilder.singstat.gov.sg/table/TS/M810051) and [Median Age Of Mothers At First Birth](https://tablebuilder.singstat.gov.sg/table/TS/M810741), retrieved on 23 December 2026.
+Source: Singapore Department of Statistics (SingStat), downloaded on 23 December 2026 from data.gov.sg, the government's open-data portal: [Births And Fertility Rates](https://data.gov.sg/datasets/d_e39eeaeadb571c0d0725ef1eec48d166/view), [Live-Births By Sex And Ethnic Group](https://data.gov.sg/datasets/d_74bb972253e5501fbf87450ffdb1c7f6/view) and [Median Age Of Mothers At First Birth](https://data.gov.sg/datasets/d_d032130d8b6425287566bd439f13d21c/view). The notes on who the rates cover and on estimates are on [SingStat's own page for the yearly table](https://tablebuilder.singstat.gov.sg/table/TS/M810091).
 
-SingStat's [terms](https://www.singstat.gov.sg/terms-of-use) say: "Use of Datasets made available through the Services is subject to the terms of the Singapore Open Data Licence". That licence allows free use with credit, including commercial use. Contains information from the three tables above accessed on 23 December 2026 from the Singapore Department of Statistics, which is made available under the terms of the [Singapore Open Data Licence version 1.0](https://data.gov.sg/open-data-licence). DataHub's own layout and documentation are offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Contains information from these three tables accessed on 23 December 2026 from the Singapore Department of Statistics, which is made available under the terms of the [Singapore Open Data Licence version 1.0](https://data.gov.sg/open-data-licence). It allows free use, including commercial use, and asks for "a conspicuous notice acknowledging the source of the datasets". DataHub's own layout and documentation are offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Upkeep
 
-Frozen: no automatic refresh. SingStat refused our scripted download, so there is no refresh script. It gives a first figure for the past year each February. The files as downloaded are in [`archive/`](https://github.com/datasets/singapore-births/tree/main/archive). To rebuild the CSVs from them, run `scripts/build.py` (Python 3, standard library only). It stops if a year or month is missing or the months don't add up to the year.
+Living: a [GitHub Actions workflow](https://github.com/datasets/singapore-births/blob/main/.github/workflows/update.yml) downloads the tables from data.gov.sg on the 24th of each month. The first figure for a new year, published each February, is preliminary. The build stops if a row, year or month is missing, or the months don't add up to the year. To refresh by hand, run `scripts/fetch.py` and then `scripts/build.py` (Python 3, standard library only).
