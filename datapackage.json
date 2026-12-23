@@ -319,6 +319,15 @@
           {
             "calculate": "datum.yr < 1980 ? 'Everyone' : 'Citizens and permanent residents'",
             "as": "who"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ]
           }
         ],
         "encoding": {
@@ -340,12 +349,10 @@
               "grid": false
             },
             "scale": {
-              "domain": [
-                1959,
-                2027
-              ],
+              "domainMin": 1959,
               "nice": false,
-              "zero": false
+              "zero": false,
+              "padding": 6
             }
           }
         },
@@ -443,7 +450,7 @@
           {
             "transform": [
               {
-                "filter": "datum.yr === 1960 || datum.yr === 2025"
+                "filter": "datum.yr === 1960 || datum.yr === datum.last"
               }
             ],
             "mark": {
@@ -464,7 +471,7 @@
           {
             "transform": [
               {
-                "filter": "datum.yr === 2025"
+                "filter": "datum.yr === datum.last"
               }
             ],
             "mark": {
@@ -611,14 +618,13 @@
           {
             "transform": [
               {
-                "filter": "datum.yr === 2025"
+                "filter": "datum.yr === datum.last"
               }
             ],
             "mark": {
               "type": "text",
               "fontSize": 12,
               "color": "#111827",
-              "text": "0.87",
               "align": "right",
               "dx": 4,
               "dy": 16,
@@ -628,6 +634,11 @@
               "y": {
                 "field": "v",
                 "type": "quantitative"
+              },
+              "text": {
+                "field": "v",
+                "type": "quantitative",
+                "format": ".2f"
               }
             }
           }
