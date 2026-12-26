@@ -15,7 +15,7 @@ Updated monthly, when new figures are out (see Upkeep).
 - `data/births-and-fertility.csv`: one row per year since 1960 with births, the fertility rate and the median age of mothers at their first birth.
 - `data/fertility-by-age.csv`: births per 1,000 women in each five-year age group, by year.
 - `data/fertility-by-ethnic-group.csv`: the fertility rate for Chinese, Malays and Indians, by year. The names are SingStat's.
-- `data/monthly-births.csv`: all births by month, January 1960 to September 2026.
+- `data/monthly-births.csv`: all births by month since January 1960.
 
 ## Caveats
 
